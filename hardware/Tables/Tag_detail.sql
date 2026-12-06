@@ -1,10 +1,20 @@
-CREATE TABLE [hardware].[Tag_detail] (
-    [tag]        VARCHAR (25) NOT NULL,
-    [table_name] VARCHAR (50) NOT NULL
-);
+USE [vpn_serv01]
 GO
 
-ALTER TABLE [hardware].[Tag_detail]
-    ADD CONSTRAINT [PK__Tag_deta__DC101C00BEEFF79E] PRIMARY KEY CLUSTERED ([tag] ASC);
+/****** Object:  Table [hardware].[Tag_detail]    Script Date: 12/6/2026 7:10:10 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [hardware].[Tag_detail](
+	[tag] [varchar](25) NOT NULL,
+	[table_name] [varchar](50) NOT NULL,
+ CONSTRAINT [PK_Tagdet_tag] PRIMARY KEY CLUSTERED 
+(
+	[tag] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
 GO
 

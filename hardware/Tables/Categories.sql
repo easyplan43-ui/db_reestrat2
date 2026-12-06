@@ -1,20 +1,33 @@
-CREATE TABLE [hardware].[Categories] (
-    [Catid]    INT           IDENTITY (1, 1) NOT NULL,
-    [Catname]  NVARCHAR (30) NOT NULL,
-    [Parentid] INT           NULL,
-    [tag]      VARCHAR (25)  NOT NULL
-);
+USE [vpn_serv01]
 GO
 
-ALTER TABLE [hardware].[Categories]
-    ADD CONSTRAINT [PK__Categori__6A1D86D2DF7109BE] PRIMARY KEY CLUSTERED ([Catid] ASC);
+/****** Object:  Table [hardware].[Categories]    Script Date: 12/6/2026 7:08:24 PM ******/
+SET ANSI_NULLS ON
 GO
 
-ALTER TABLE [hardware].[Categories]
-    ADD CONSTRAINT [FK_Parentid] FOREIGN KEY ([Parentid]) REFERENCES [hardware].[Categories] ([Catid]);
+SET QUOTED_IDENTIFIER ON
 GO
 
-ALTER TABLE [hardware].[Categories]
-    ADD CONSTRAINT [UQ__Categori__DC101C0148A0DC8A] UNIQUE NONCLUSTERED ([tag] ASC);
+CREATE TABLE [hardware].[Categories](
+	[Catid] [int] IDENTITY(1,1) NOT NULL,
+	[Catname] [nvarchar](30) NOT NULL,
+	[Parentid] [int] NULL,
+	[tag] [varchar](25) NOT NULL,
+ CONSTRAINT [PK_Category_Catid] PRIMARY KEY CLUSTERED 
+(
+	[Catid] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [IN_UK_Categor_tag] UNIQUE NONCLUSTERED 
+(
+	[tag] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [hardware].[Categories]  WITH CHECK ADD  CONSTRAINT [FK_Parentid_Catid] FOREIGN KEY([Parentid])
+REFERENCES [hardware].[Categories] ([Catid])
+GO
+
+ALTER TABLE [hardware].[Categories] CHECK CONSTRAINT [FK_Parentid_Catid]
 GO
 

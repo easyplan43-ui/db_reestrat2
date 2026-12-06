@@ -1,7 +1,7 @@
 USE [vpn_serv01]
 GO
 
-/****** Object:  Table [docum].[Prices]    Script Date: 11/8/2026 5:53:03 PM ******/
+/****** Object:  Table [docum].[Prices]    Script Date: 12/6/2026 7:07:25 PM ******/
 SET ANSI_NULLS ON
 GO
 
@@ -14,14 +14,14 @@ CREATE TABLE [docum].[Prices](
 	[Pricetypeid] [int] NOT NULL,
 	[Cina] [decimal](8, 2) NOT NULL,
 	[Startdate] [datetime] NOT NULL,
-PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_Prices_Priceid] PRIMARY KEY CLUSTERED 
 (
 	[Priceid] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [docum].[Prices] ADD  DEFAULT (getdate()) FOR [Startdate]
+ALTER TABLE [docum].[Prices] ADD  CONSTRAINT [Date_price_started]  DEFAULT (getdate()) FOR [Startdate]
 GO
 
 ALTER TABLE [docum].[Prices]  WITH CHECK ADD  CONSTRAINT [FK_Prices_Product] FOREIGN KEY([Prodid])

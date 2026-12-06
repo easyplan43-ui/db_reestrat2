@@ -1,7 +1,7 @@
 USE [vpn_serv01]
 GO
 
-/****** Object:  Table [docum].[Nakladna_det]    Script Date: 10/15/2026 6:30:07 PM ******/
+/****** Object:  Table [docum].[Nakladna_det]    Script Date: 12/6/2026 7:07:00 PM ******/
 SET ANSI_NULLS ON
 GO
 
@@ -14,24 +14,21 @@ CREATE TABLE [docum].[Nakladna_det](
 	[Prodid] [int] NOT NULL,
 	[Kilkist] [int] NOT NULL,
 	[Price] [decimal](5, 2) NOT NULL,
-PRIMARY KEY CLUSTERED 
+	[Suma] [decimal](5, 2) NOT NULL,
+ CONSTRAINT [PK_nakladnadet_Detid] PRIMARY KEY CLUSTERED 
 (
 	[Detid] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [docum].[Nakladna_det]  WITH CHECK ADD  CONSTRAINT [FK_Nakldet_Naklshapka] FOREIGN KEY([Naklid])
+ALTER TABLE [docum].[Nakladna_det] ADD  CONSTRAINT [Sum_Naklad_suma]  DEFAULT ((0)) FOR [Suma]
+GO
+
+ALTER TABLE [docum].[Nakladna_det]  WITH CHECK ADD  CONSTRAINT [FK_Nakldet_Naklshapk] FOREIGN KEY([Naklid])
 REFERENCES [docum].[Nakladna_shapka] ([Naklid])
 GO
 
-ALTER TABLE [docum].[Nakladna_det] CHECK CONSTRAINT [FK_Nakldet_Naklshapka]
-GO
-
-ALTER TABLE [docum].[Nakladna_det]  WITH CHECK ADD  CONSTRAINT [FK_Nakldet_Products] FOREIGN KEY([Prodid])
-REFERENCES [hardware].[Products] ([Prodid])
-GO
-
-ALTER TABLE [docum].[Nakladna_det] CHECK CONSTRAINT [FK_Nakldet_Products]
+ALTER TABLE [docum].[Nakladna_det] CHECK CONSTRAINT [FK_Nakldet_Naklshapk]
 GO
 

@@ -1,7 +1,7 @@
 USE [vpn_serv01]
 GO
 
-/****** Object:  Table [docum].[Type_move]    Script Date: 12/6/2026 6:28:59 PM ******/
+/****** Object:  Table [docum].[Type_move]    Script Date: 12/6/2026 7:07:54 PM ******/
 SET ANSI_NULLS ON
 GO
 
